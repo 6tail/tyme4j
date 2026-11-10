@@ -86,4 +86,9 @@ public class LunarWeek extends AbstractWeek {
     return o instanceof LunarWeek && getFirstDay().equals(((LunarWeek) o).getFirstDay());
   }
 
+  @Override
+  public int hashCode() {
+    return getFirstDay().hashCode();
+  }
+
 }

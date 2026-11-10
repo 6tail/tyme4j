@@ -3,6 +3,7 @@ package com.tyme.solar;
 import com.tyme.unit.AbstractMonth;
 import com.tyme.unit.AbstractYear;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -121,6 +122,16 @@ public class SolarMonth extends AbstractMonth {
    * @return 公历日列表
    */
   public List<SolarDay> getDays() {
+    if (1582 == year && 10 == month) {
+      List<SolarDay> l = new ArrayList<>(21);
+      for (int i = 1; i <= 4; i++) {
+        l.add(new SolarDay(year, month, i));
+      }
+      for (int i = 15; i <= 31; i++) {
+        l.add(new SolarDay(year, month, i));
+      }
+      return l;
+    }
     return buildDays(i -> new SolarDay(year, month, i));
   }
 

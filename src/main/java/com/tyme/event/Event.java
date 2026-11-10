@@ -55,7 +55,7 @@ public class Event extends AbstractCulture {
   }
 
   public static Event fromName(String name) {
-    Matcher matcher = Pattern.compile(String.format(EventManager.REGEX, name)).matcher(EventManager.DATA);
+    Matcher matcher = Pattern.compile(String.format(EventManager.REGEX, Pattern.quote(name))).matcher(EventManager.DATA);
     return matcher.find() ? new Event(name, matcher.group(1)) : null;
   }
 
@@ -141,7 +141,7 @@ public class Event extends AbstractCulture {
    */
   public static List<Event> all() {
     List<Event> l = new ArrayList<>();
-    Matcher matcher = Pattern.compile(String.format(EventManager.REGEX, ".[^@]+")).matcher(EventManager.DATA);
+    Matcher matcher = Pattern.compile(String.format(EventManager.REGEX, "[^@]+")).matcher(EventManager.DATA);
     while (matcher.find()) {
       l.add(new Event(matcher.group(2), matcher.group(1)));
     }
@@ -201,7 +201,11 @@ public class Event extends AbstractCulture {
       if (0 == delay) {
         return null;
       } else if (delay < 0) {
-        return isLunar ? new LunarDay(y, m, d + delay).getSolarDay() : new SolarDay(y, m, d + delay);
+        int day = d + delay;
+        if (day > 0 && day <= lastDay) {
+          return isLunar ? new LunarDay(y, m, day).getSolarDay() : new SolarDay(y, m, day);
+        }
+        return null;
       }
       return isLunar ? new LunarDay(y, m, lastDay).getSolarDay().next(delay) : new SolarDay(y, m, lastDay).next(delay);
     }

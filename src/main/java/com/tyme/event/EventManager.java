@@ -30,8 +30,10 @@ public class EventManager {
 
   /**
    * 数据匹配的正则表达式
+   *
+   * <p>名称后必须紧跟下一个事件的数据头（@）或字符串结尾，避免「全」匹配到「全国中小学生安全教育日」。</p>
    */
-  public static final String REGEX = "(@[0-9A-Za-z_]{8})(%s)";
+  public static final String REGEX = "(@[0-9A-Za-z_]{8})(%s)(?=@|$)";
 
   /**
    * 删除事件
@@ -39,14 +41,13 @@ public class EventManager {
    * @param name 名称
    */
   public static void remove(String name) {
-    DATA = DATA.replaceAll(String.format(REGEX, name), "");
+    DATA = DATA.replaceAll(String.format(REGEX, Pattern.quote(name)), "");
   }
 
   protected static void saveOrUpdate(String name, String data) {
-    String o = String.format(REGEX, name);
-    Matcher matcher = Pattern.compile(o).matcher(DATA);
-    if (matcher.find()) {
-      DATA = DATA.replaceAll(o, data);
+    String reg = String.format(REGEX, Pattern.quote(name));
+    if (Pattern.compile(reg).matcher(DATA).find()) {
+      DATA = DATA.replaceAll(reg, Matcher.quoteReplacement(data));
     } else {
       DATA += data;
     }

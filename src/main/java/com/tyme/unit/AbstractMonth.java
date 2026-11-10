@@ -29,7 +29,7 @@ public abstract class AbstractMonth extends MonthUnit {
    * @return 周数
    */
   public int getWeekCount(int start) {
-    return (int) Math.ceil((indexOf(getFirstDay().getWeek().getIndex() - start, 7) + getDayCount()) / 7D);
+    return (indexOf(getFirstDay().getWeek().getIndex() - start, 7) + getDayCount() + 6) / 7;
   }
 
   /**

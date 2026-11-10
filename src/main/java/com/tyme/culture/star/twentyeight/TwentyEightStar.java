@@ -1,11 +1,9 @@
 package com.tyme.culture.star.twentyeight;
 
 import com.tyme.LoopTyme;
-import com.tyme.culture.Animal;
-import com.tyme.culture.Land;
-import com.tyme.culture.Luck;
-import com.tyme.culture.Zone;
+import com.tyme.culture.*;
 import com.tyme.culture.star.seven.SevenStar;
+import com.tyme.sixtycycle.SixtyCycle;
 
 /**
  * 二十八宿
@@ -30,6 +28,10 @@ public class TwentyEightStar extends LoopTyme {
 
   public static TwentyEightStar fromName(String name) {
     return new TwentyEightStar(name);
+  }
+
+  public static TwentyEightStar fromDay(SixtyCycle day, Week week) {
+    return fromIndex(10 + 8 * week.getIndex() - 7 * day.getEarthBranch().getIndex());
   }
 
   public TwentyEightStar next(int n) {

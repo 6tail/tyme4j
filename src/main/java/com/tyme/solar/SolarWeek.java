@@ -102,4 +102,9 @@ public class SolarWeek extends AbstractWeek {
   public boolean equals(Object o) {
     return o instanceof SolarWeek && getFirstDay().equals(((SolarWeek) o).getFirstDay());
   }
+
+  @Override
+  public int hashCode() {
+    return getFirstDay().hashCode();
+  }
 }

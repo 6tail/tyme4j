@@ -59,7 +59,7 @@ public class SixtyCycleHour extends AbstractTyme {
 
     SolarTerm term = solarTime.getTerm();
     int index = term.getIndex() - 3;
-    if (index < 0 && term.getJulianDay().getSolarTime().isAfter(SolarTerm.fromIndex(solarYear, 3).getJulianDay().getSolarTime())) {
+    if (index < 0 && term.getJulianDay().getSolarTime().isAfter(springSolarTime)) {
       index += 24;
     }
     SixtyCycle d = lunarDay.getSixtyCycle();
@@ -160,7 +160,7 @@ public class SixtyCycleHour extends AbstractTyme {
    * @return 黄道黑道十二神
    */
   public TwelveStar getTwelveStar() {
-    return TwelveStar.fromIndex(hour.getEarthBranch().getIndex() + (8 - getDay().getEarthBranch().getIndex() % 6) * 2);
+    return TwelveStar.fromHour(getDay(), hour);
   }
 
   /**

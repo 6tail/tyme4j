@@ -1,6 +1,7 @@
 package com.tyme.culture;
 
 import com.tyme.LoopTyme;
+import com.tyme.sixtycycle.SixtyCycle;
 
 /**
  * 方位
@@ -28,6 +29,29 @@ public class Direction extends LoopTyme {
 
   public static Direction fromName(String name) {
     return new Direction(name);
+  }
+
+  /**
+   * 月太岁方位
+   *
+   * @param month 月干支
+   * @return 太岁方位
+   */
+  public static Direction monthJupiter(SixtyCycle month) {
+    int n = new int[]{7, -1, 1, 3}[month.getEarthBranch().next(-2).getIndex() % 4];
+    return n == -1 ? month.getHeavenStem().getDirection() : fromIndex(n);
+  }
+
+  /**
+   * 日太岁方位
+   *
+   * @param yearJupiter 年太岁方位
+   * @param day 日干支
+   * @return 太岁方位
+   */
+  public static Direction dayJupiter(Direction yearJupiter, SixtyCycle day) {
+    int index = day.getIndex();
+    return index % 12 < 6 ? new Element(index / 12).getDirection() : yearJupiter;
   }
 
   public Direction next(int n) {

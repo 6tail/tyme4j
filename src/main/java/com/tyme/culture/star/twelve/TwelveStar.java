@@ -1,6 +1,7 @@
 package com.tyme.culture.star.twelve;
 
 import com.tyme.LoopTyme;
+import com.tyme.sixtycycle.SixtyCycle;
 
 /**
  * 黄道黑道十二神
@@ -25,6 +26,18 @@ public class TwelveStar extends LoopTyme {
 
   public static TwelveStar fromName(String name) {
     return new TwelveStar(name);
+  }
+
+  protected static TwelveStar fromSixtyCycle(SixtyCycle parent, SixtyCycle base) {
+    return TwelveStar.fromIndex(base.getEarthBranch().getIndex() + (8 - parent.getEarthBranch().getIndex() % 6) * 2);
+  }
+
+  public static TwelveStar fromDay(SixtyCycle month, SixtyCycle day) {
+    return fromSixtyCycle(month, day);
+  }
+
+  public static TwelveStar fromHour(SixtyCycle day, SixtyCycle hour) {
+    return fromSixtyCycle(day, hour);
   }
 
   public TwelveStar next(int n) {

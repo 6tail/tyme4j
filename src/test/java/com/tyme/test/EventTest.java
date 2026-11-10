@@ -85,6 +85,8 @@ public class EventTest {
     EventManager.update("公历生日", Event.builder().solarDay(2, 29, -1).startYear(2004).build());
 
     EventManager.update("农历生日", Event.builder().lunarDay(4, 21, 0).startYear(1986).build());
+
+    EventManager.update("单", Event.builder().solarDay(11, 9, 0).startYear(2026).build());
   }
 
   @Test
@@ -157,5 +159,21 @@ public class EventTest {
       Assert.assertNotNull(d);
       Assert.assertEquals(entry.getValue(), d.toString());
     }
+  }
+
+  @Test
+  public void test4() {
+    Event e = Event.fromName("单");
+    Assert.assertNotNull(e);
+
+    SolarDay d = e.getSolarDay(2026);
+    Assert.assertNotNull(d);
+    Assert.assertEquals("2026年11月9日", d.toString());
+  }
+
+  @Test
+  public void test5() {
+    Event e = Event.fromName("全");
+    Assert.assertNull(e);
   }
 }
