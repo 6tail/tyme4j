@@ -26,4 +26,11 @@ public class SolarTimeTest {
     Assert.assertEquals("14:06:01", time.next(3641).getName());
   }
 
+  @Test
+  public void test2() {
+    SolarTime time = SolarTime.fromYmdHms(1883, 10, 8, 23, 30, 0);
+    Assert.assertEquals("寒露", time.getTerm().getName());
+    Assert.assertEquals("壬戌", time.getLunarHour().getEightChar().getMonth().getName());
+  }
+
 }

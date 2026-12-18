@@ -3,6 +3,7 @@ target/
 
 #idea
 .idea/
+.openidea/
 /idea/
 *.ipr
 *.iml

@@ -105,7 +105,7 @@ public abstract class LoopTyme extends AbstractTyme {
    * 到目标索引的步数（从左往右顺序）
    *
    * @param targetIndex 目标索引
-   * @return 步数（>=0）
+   * @return 步数（≥0）
    */
   public int stepsTo(int targetIndex) {
     return indexOf(targetIndex - index);
@@ -115,7 +115,7 @@ public abstract class LoopTyme extends AbstractTyme {
    * 到目标索引的步数（从右往左逆序）
    *
    * @param targetIndex 目标索引
-   * @return 步数（<=0）
+   * @return 步数（≤0）
    */
   public int stepsBackTo(int targetIndex) {
     int n = getSize();
@@ -126,7 +126,7 @@ public abstract class LoopTyme extends AbstractTyme {
    * 到目标索引的最少步数
    *
    * @param targetIndex 目标索引
-   * @return 步数（从左往右顺序>=0，从右往左逆序<=0）
+   * @return 步数（从左往右顺序≥0，从右往左逆序≤0）
    */
   public int stepsCloseTo(int targetIndex) {
     int d1 = stepsTo(targetIndex);
